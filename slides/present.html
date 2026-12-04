@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhóm VIP01 · Day 20 Road/SVM · present</title>
+<!--
+  Khung 5 slide theo lab/AGENTS.md (Task 7). Ngọc phụ trách.
+  Thay mọi "…" bằng số liệu thật từ submission/*.md. Không để kết luận nào thiếu số.
+  Xuất PDF: mở file trong Chrome/Edge → Ctrl+P → Lưu thành PDF, Lề: Không, bật "Đồ họa nền"
+  → lưu thành submission/present.pdf (đúng 5 trang).
+-->
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #e2e8f0; color: #0f172a; }
+  .slide {
+    width: 13.333in; height: 7.5in; margin: 24px auto; background: #fff;
+    padding: 0.55in 0.7in; display: flex; flex-direction: column; gap: 18px;
+    page-break-after: always; break-after: page; overflow: hidden; position: relative;
+    box-shadow: 0 4px 18px rgba(15,23,42,.12);
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  @media print { body { background: #fff; } .slide { margin: 0; box-shadow: none; } }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #2563eb; }
+  h1 { font-size: 34px; line-height: 1.15; }
+  h2 { font-size: 19px; margin-bottom: 8px; color: #334155; }
+  p, li, td, th { font-size: 17px; line-height: 1.45; }
+  ul { padding-left: 22px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+  .box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; background: #f8fafc; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: #475569; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .footer { position: absolute; bottom: 0.3in; left: 0.7in; right: 0.7in; display: flex; justify-content: space-between; font-size: 13px; color: #64748b; }
+  .verdict { display: inline-block; font-size: 30px; font-weight: 800; padding: 8px 22px; border-radius: 999px; border: 2px solid #0f172a; }
+  code { font-family: Consolas, monospace; font-size: .9em; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ===== Slide 1: clip và pre-label ===== -->
+<section class="slide">
+  <div class="kicker">1 / 5 · Clip &amp; pre-label</div>
+  <h1>7 clip bắt buộc · pre-label accept … % / edit … % / delete … %</h1>
+  <div class="cols">
+    <div class="box">
+      <h2>Clip được phân (session.md, session_tag <code>…</code>)</h2>
+      <table>
+        <tr><th>Vai</th><th>Clip</th><th>Người gán</th></tr>
+        <tr><td>Overlap</td><td>…</td><td>dat · hung · ngoc</td></tr>
+        <tr><td>Riêng 1</td><td>…</td><td>dat</td></tr>
+        <tr><td>Riêng 2</td><td>…</td><td>hung</td></tr>
+        <tr><td>Riêng 3</td><td>…</td><td>ngoc</td></tr>
+        <tr><td>Riêng 4 (pre-label)</td><td>…</td><td>binh</td></tr>
+        <tr><td>Riêng 5</td><td>…</td><td>binh</td></tr>
+        <tr><td>Riêng 6</td><td>…</td><td>long</td></tr>
+      </table>
+      <p style="margin-top:8px">10 s · 5 fps · 50 frame/clip · 1280 px · Road v2.0, … lớp dùng</p>
+    </div>
+    <div class="box">
+      <h2>Pre-label (prelabel_report.md) · nguồn: …</h2>
+      <table>
+        <tr><th>Kết quả</th><th class="num">Số track</th><th class="num">Tỉ lệ</th></tr>
+        <tr><td>Accept</td><td class="num">…</td><td class="num">… %</td></tr>
+        <tr><td>Edit</td><td class="num">…</td><td class="num">… %</td></tr>
+        <tr><td>Delete</td><td class="num">…</td><td class="num">… %</td></tr>
+        <tr><td>Missed (thêm)</td><td class="num">…</td><td class="num">—</td></tr>
+      </table>
+      <p style="margin-top:8px">Review … track đầu (ID … – …). Missed nổi bật: …</p>
+    </div>
+  </div>
+  <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: session.md, prelabel_report.md</span></div>
+</section>
+
+<!-- ===== Slide 2: quy trình và phân vai ===== -->
+<section class="slide">
+  <div class="kicker">2 / 5 · Quy trình &amp; phân vai</div>
+  <h1>3 bản độc lập trên overlap, đổi vai kiểm chéo, … nhãn QC</h1>
+  <div class="cols">
+    <div class="box">
+      <h2>Quy trình</h2>
+      <ul>
+        <li>Guideline v0: … quy tắc, … lớp</li>
+        <li>Pre-label review trên Riêng 4</li>
+        <li>Gán độc lập v0 (3 annotator, 50 frame)</li>
+        <li>IAA v0 → triage → … CR gửi, … CR duyệt</li>
+        <li>Gán v1 theo guideline v1 → team-gold</li>
+        <li>Phiếu QC 2: … nhãn / 7 clip → quyết định</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Phân vai (vòng 1 → vòng 2)</h2>
+      <table>
+        <tr><th>Người</th><th>Vòng 1</th><th>Vòng 2 / QC</th></tr>
+        <tr><td>Long</td><td>Guideline, Riêng 6</td><td>QC Riêng 4, 5 · release</td></tr>
+        <tr><td>Đạt</td><td>Overlap + Riêng 1</td><td>Overlap v1 · QC Riêng 2</td></tr>
+        <tr><td>Hưng</td><td>Overlap + Riêng 2</td><td>Overlap v1 · QC Riêng 3</td></tr>
+        <tr><td>Ngọc</td><td>Overlap + Riêng 3</td><td>Overlap v1 · QC Riêng 1 · slide</td></tr>
+        <tr><td>Bình</td><td>Pre-label Riêng 4, Riêng 5</td><td>Team-gold · QC2 · memo</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: TEAM.md</span></div>
+</section>
+
+<!-- ===== Slide 3: đồng thuận v0 -> v1 ===== -->
+<section class="slide">
+  <div class="kicker">3 / 5 · Đồng thuận v0 → v1 (overlap clip …)</div>
+  <h1>… tăng từ … lên … sau khi áp dụng CR-…</h1>
+  <div class="box" style="flex:1">
+    <table>
+      <tr><th>Chỉ số (iaa_report.md)</th><th class="num">v0</th><th class="num">v1</th><th>Ngưỡng / đọc</th></tr>
+      <tr><td>F1 box/polygon (IoU ≥ 0.5)</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+      <tr><td>Độ lệch polyline TB (px)</td><td class="num">…</td><td class="num">…</td><td>tốt ≤ 5 px, khớp ≤ 20 px</td></tr>
+      <tr><td>Kappa traffic_light.color</td><td class="num">…</td><td class="num">…</td><td>≥ 0.8 tốt · &lt; 0.6 sửa rule</td></tr>
+      <tr><td>Kappa lane.style</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+      <tr><td>Kappa lane.color</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+      <tr><td>Kappa traffic_sign.group</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+      <tr><td>Krippendorff α (CI 95%)</td><td class="num">… [… ; …]</td><td class="num">… [… ; …]</td><td>≥ 0.800 tin · 0.667–0.800 thăm dò</td></tr>
+      <tr><td>ID switch (/100 track-frame)</td><td class="num">… (…)</td><td class="num">… (…)</td><td>…</td></tr>
+      <tr><td>Flicker</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+    </table>
+    <p style="margin-top:10px">Chỉ số chưa đo được (nếu có) và lý do: …</p>
+  </div>
+  <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: iaa_report.md</span></div>
+</section>
+
+<!-- ===== Slide 4: 2 edge case + CR ===== -->
+<section class="slide">
+  <div class="kicker">4 / 5 · 2 ca khó + đề xuất (CR)</div>
+  <h1>… CR gửi · … đã duyệt · … chờ duyệt · … từ chối</h1>
+  <div class="cols">
+    <div class="box">
+      <h2>EC-… · clip … frame … · R-…-…</h2>
+      <p><b>Ca:</b> …</p>
+      <p><b>Bất đồng v0:</b> …</p>
+      <p><b>Triage:</b> A / B / C</p>
+      <p><b>CR-…:</b> … → <b>trạng thái:</b> … (người duyệt: …)</p>
+      <p><b>Tác động:</b> … từ … → …</p>
+    </div>
+    <div class="box">
+      <h2>EC-… · clip … frame … · R-…-…</h2>
+      <p><b>Ca:</b> …</p>
+      <p><b>Bất đồng v0:</b> …</p>
+      <p><b>Triage:</b> A / B / C</p>
+      <p><b>CR-…:</b> … → <b>trạng thái:</b> … (người duyệt: …)</p>
+      <p><b>Tác động:</b> … từ … → …</p>
+    </div>
+  </div>
+  <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: edge_cases.csv, cr_form.csv, changelog.md</span></div>
+</section>
+
+<!-- ===== Slide 5: quyết định + bài học ===== -->
+<section class="slide">
+  <div class="kicker">5 / 5 · Quyết định &amp; bài học</div>
+  <!-- Ghi đúng 1 quyết định, luôn icon + chữ: ✓ Release · ⏸ Hold · ↻ Rework (khớp decision.md / gold_report.md) -->
+  <div><span class="verdict">… …</span></div>
+  <div class="cols">
+    <div class="box">
+      <h2>Căn cứ (gold_report.md, qc2_sheet.csv)</h2>
+      <ul>
+        <li>Nhãn đã kiểm: … / 7 clip (ngưỡng ≥ 60)</li>
+        <li>Lỗi nặng hợp lệ: …</li>
+        <li>Lỗi chính: … = … % (ngưỡng 5%)</li>
+        <li>Ca ambiguous_pending: …</li>
+        <li>F1 v1 vs team-gold: dat …, hung …, ngoc … → điểm F1 TB … /15</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>1 bài học</h2>
+      <p>…  (kèm số: vd. “quy tắc … làm kappa … tăng từ … lên …”)</p>
+    </div>
+  </div>
+  <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: decision.md, gold_report.md</span></div>
+</section>
+
+</body>
+</html>
