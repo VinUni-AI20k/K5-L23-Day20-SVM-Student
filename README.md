@@ -5,7 +5,7 @@
 Dựng một quy trình gán nhãn hoàn chỉnh trên video lái xe: **pre-label → gán độc lập → đo đồng thuận → xử lý ca khó → cập nhật guideline có kiểm duyệt → QA → quyết định ✓ Release / ⏸ Hold / ↻ Rework**.
 Road v2.0 có 9 lớp phần tử đường. Ở Task 1, nhóm chọn 4–5 lớp có trong clip và ghi rõ trong guideline. Dùng cùng các lớp đã chọn cho cả hai vòng trên những clip phải nộp. Bỏ qua các lớp ngoài phạm vi nhóm đã chọn, xe và người.
 
-Repo cung cấp script đo bằng thư viện chuẩn Python, mẫu nộp bài và nhãn CVAT. Coach cấp pool clip, danh sách `pool.txt` và nguồn pre-label cho buổi học. Session code công bố đầu buổi xác định clip của từng nhóm. Xem [cách chuẩn bị dữ liệu](data/README.md).
+Repo cung cấp script đo bằng thư viện chuẩn Python, mẫu nộp bài và nhãn CVAT. Coach cấp pool clip. Session code công bố đầu buổi xác định clip của từng nhóm. Xem [cách chuẩn bị dữ liệu](data/README.md).
 
 ## Làm nhóm hay cá nhân
 
@@ -23,7 +23,7 @@ Người làm cá nhân thêm `--solo` vào mọi lệnh `svmlab.session` (`assi
 
 ## Chuẩn bị trước buổi
 
-Cài Git và Python 3.10+. Nếu Coach đã cấp pool clip và `pool.txt`, tải trước về máy.
+Cài Git và Python 3.10+.
 
 ## Bước 0: Fork và chạy setup
 
@@ -54,7 +54,7 @@ py scripts\selftest.py
 
 `origin` cần trỏ tới fork của nhóm để lệnh push gửi bài đúng chỗ. Thấy `Selftest xanh` là máy sẵn sàng để thử script. Có `make` thì trên macOS/Linux chạy `make setup selftest test`, còn trên Windows chạy `make PY=py setup selftest test`.
 
-Trong thư mục vừa clone, chép pool vào `data/clips/` và đặt danh sách Coach phát ở `data/pool.txt`. Giữ nguyên tên clip. [Cách kiểm thư mục tải về](data/README.md).
+Trong thư mục vừa clone, chép pool vào `data/clips/`. Giữ nguyên tên clip. [Cách kiểm thư mục tải về](data/README.md).
 
 ## Đầu buổi: phân clip theo session code
 
@@ -71,7 +71,7 @@ $sessionCode = Read-Host 'Mã phiên'
 py -m svmlab.session assign --team N03 --code $sessionCode --pool data/pool.txt --clips-dir data/clips --out submission/session.md
 ```
 
-`submission/session.md` ghi mã băm của phiên, mã băm danh sách clip, hình thức làm bài và các clip phải gán. Nếu lệnh báo thiếu hoặc thừa clip, đối chiếu với `pool.txt` của Coach rồi chạy lại.
+`submission/session.md` ghi mã băm của phiên, mã băm danh sách clip, hình thức làm bài và các clip phải gán.
 
 ## Luồng buổi lab
 
@@ -191,3 +191,4 @@ Không commit clip, ảnh có khuôn mặt hoặc biển số rõ, hay thông ti
 ## Góp ý bài lab (30 giây)
 
 Mở [form góp ý AI20K](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform). Nếu học L3, chọn `L3 · Day20`. Nếu học L2, chọn `L2 · Day20` khi mục này có trong form. Trong lúc chưa có mục L2, gửi góp ý qua kênh lớp do Coach thông báo.
+
