@@ -1,0 +1,6 @@
+ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,c03,f01,"Hộp đèn đếm ngược (44, 45) gắn cạnh đèn tín hiệu (tương tự c01 f15, c04 f15)","1) Bỏ qua hộp đếm ngược chỉ vẽ hộp đèn chính; 2) Gộp chung vào 1 box traffic_light; 3) Gán box riêng",B,R-LIGHT-01,,chờ CR
+EC-02,c08,f01-f15,"4 biển cấm xếp dọc sát nhau trên cùng cột bên phải; biển ở c10 f15 bị nơ hồng che một phần","1) Gán 4 box traffic_sign tách rời cho từng biển và bật occluded=1 khi bị che; 2) Gộp thành 1 box cụm biển",B,R-TRK-02,,chờ CR
+EC-03,c09,f01-f15,"Đèn giao thông ban đêm bị lóa sáng xanh mạnh (halation) làm nhòe viền vỏ đèn","1) Vẽ box traffic_light ôm sát vỏ đèn vật lý; 2) Vẽ box bao trùm cả quầng sáng xanh",C,R-LIGHT-01,,chờ CR
+EC-04,c07,f01-f15,"Hẻm ban đêm không có vạch làn hay bó vỉa rõ; hai bên tối và có vật/xe đỗ sát mép (tương tự c10)","1) Vẽ polygon drivable dừng ở mép bóng tối/xe đỗ; 2) Vẽ xuyên dưới gầm xe đang di chuyển trên lòng đường",B,R-TRK-02,,chờ CR
+EC-05,c09,f15,"Đèn đỏ nhỏ gắn bên hông cột bên trái hướng về chiều cắt ngang, không điều tiết chiều xe chạy","1) Bỏ qua không gán đèn không thuộc chiều lưu thông; 2) Vẫn gán traffic_light với type=vehicle",B,R-LIGHT-01,,chờ CR
